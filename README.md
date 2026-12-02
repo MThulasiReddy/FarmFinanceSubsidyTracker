@@ -12,6 +12,7 @@ Additional documentation:
 - [Architecture Overview](docs/architecture.md)
 - [Database Schema](docs/database-schema.md)
 - [REST API Documentation](docs/api-documentation.md)
+- [Docker, Render & Supabase Deployment Guide](docs/deployment-render-supabase.md)
 
 ---
 
@@ -163,9 +164,6 @@ npm run build
 
 ---
 
-## Production Deployment Notes
+## Production Deployment Notes (Docker + Render + Supabase)
 
-1. Set `DJANGO_DEBUG=False` and provide a cryptographically random `DJANGO_SECRET_KEY`.
-2. Restrict `DJANGO_ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` to your deployed domains.
-3. Keep `USE_SQLITE_FALLBACK=False` and point `DATABASE_URL` to Supabase PostgreSQL (pooler or direct SSL connection).
-4. Serve the Django backend with Gunicorn/Uvicorn behind HTTPS and deploy the built `frontend/dist` static bundle to Vercel, Netlify, or Nginx.
+This repository includes [render.yaml](render.yaml), [backend/Dockerfile](backend/Dockerfile), [frontend/Dockerfile](frontend/Dockerfile), and [docker-compose.yml](docker-compose.yml) for one-tap Render Blueprint + Supabase PostgreSQL deployment. See [docs/deployment-render-supabase.md](docs/deployment-render-supabase.md) for step-by-step instructions.
